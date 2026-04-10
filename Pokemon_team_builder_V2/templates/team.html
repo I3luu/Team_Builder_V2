@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Pokémon Team</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-page">
+
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="{{ url_for('static', filename='pokemon-room.mp4') }}" type="video/mp4">
+    </video>
+
+    <div class="container team-page">
+
+        <div class="title-container">
+            <img src="{{ url_for('static', filename='pokeball.png') }}" alt="Pokeball" class="pokeball">
+            <h1>Your Pokémon Team</h1>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Back to Search</a>
+        </div>
+
+        <form method="POST" action="{{ url_for('clear_team') }}">
+            <button type="submit">Clear Team</button>
+        </form>
+
+        {% if team %}
+            <div class="team-grid">
+                {% for pokemon in team %}
+                    <div class="pokemon-card team-card">
+
+                        <div class="team-card-header">
+                            <h2>{{ pokemon.name }}</h2>
+                            <p><strong>ID:</strong> {{ pokemon.id }}</p>
+                        </div>
+
+                        <div class="type-section">
+                            <p><strong>Types:</strong></p>
+                            <div class="type-badges">
+                                {% for type in pokemon.types %}
+                                    <span class="type-badge {{ type.lower() }}">{{ type }}</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="pokemon-info">
+
+                            {% if pokemon.sprite %}
+                                <div class="sprite-wrap">
+                                    <img src="{{ pokemon.sprite }}" alt="{{ pokemon.name }}">
+                                </div>
+                            {% endif %}
+
+                            <div class="stats-block">
+                                <h3>Stats</h3>
+                                <ul>
+                                    {% for stat_name, stat_value in pokemon.stats.items() %}
+                                        <li><strong>{{ stat_name }}:</strong> {{ stat_value }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+
+                        </div>
+
+                        <form method="POST" action="{{ url_for('remove_from_team', name=pokemon.name) }}">
+                            <button type="submit">Remove</button>
+                        </form>
+
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-team">Your team is empty.</p>
+        {% endif %}
+
+    </div>
+</body>
+</html>

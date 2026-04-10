@@ -1,0 +1,102 @@
+[
+    {
+        "name": "Charizard-Mega-Y",
+        "id": 10035,
+        "types": [
+            "Fire",
+            "Flying"
+        ],
+        "stats": {
+            "Hp": 78,
+            "Attack": 104,
+            "Defense": 78,
+            "Special-Attack": 159,
+            "Special-Defense": 115,
+            "Speed": 100
+        },
+        "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10035.png"
+    },
+    {
+        "name": "Venusaur",
+        "id": 3,
+        "types": [
+            "Grass",
+            "Poison"
+        ],
+        "stats": {
+            "Hp": 80,
+            "Attack": 82,
+            "Defense": 83,
+            "Special-Attack": 100,
+            "Special-Defense": 100,
+            "Speed": 80
+        },
+        "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/3.png"
+    },
+    {
+        "name": "Azumarill",
+        "id": 184,
+        "types": [
+            "Water",
+            "Fairy"
+        ],
+        "stats": {
+            "Hp": 100,
+            "Attack": 50,
+            "Defense": 80,
+            "Special-Attack": 60,
+            "Special-Defense": 80,
+            "Speed": 50
+        },
+        "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/184.png"
+    },
+    {
+        "name": "Jolteon",
+        "id": 135,
+        "types": [
+            "Electric"
+        ],
+        "stats": {
+            "Hp": 65,
+            "Attack": 65,
+            "Defense": 60,
+            "Special-Attack": 110,
+            "Special-Defense": 95,
+            "Speed": 130
+        },
+        "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/135.png"
+    },
+    {
+        "name": "Dragonite-Mega",
+        "id": 10281,
+        "types": [
+            "Dragon",
+            "Flying"
+        ],
+        "stats": {
+            "Hp": 91,
+            "Attack": 124,
+            "Defense": 115,
+            "Special-Attack": 145,
+            "Special-Defense": 125,
+            "Speed": 100
+        },
+        "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10281.png"
+    },
+    {
+        "name": "Ditto",
+        "id": 132,
+        "types": [
+            "Normal"
+        ],
+        "stats": {
+            "Hp": 48,
+            "Attack": 48,
+            "Defense": 48,
+            "Special-Attack": 48,
+            "Special-Defense": 48,
+            "Speed": 48
+        },
+        "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/132.png"
+    }
+]

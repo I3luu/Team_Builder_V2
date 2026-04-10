@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Compare Pokémon</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-page">
+
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="{{ url_for('static', filename='pokemon-room.mp4') }}" type="video/mp4">
+    </video>
+
+    <div class="container">
+
+        <div class="title-container">
+            <img src="{{ url_for('static', filename='pokeball.png') }}" alt="Pokeball" class="pokeball">
+            <h1>Compare Pokémon</h1>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Back to Search</a>
+            <a href="{{ url_for('view_team') }}">View Team</a>
+        </div>
+
+        <form method="POST" action="{{ url_for('compare') }}">
+            <input type="text" name="pokemon1" placeholder="First Pokemon" required>
+            <input type="text" name="pokemon2" placeholder="Second Pokemon" required>
+            <button type="submit">Compare</button>
+        </form>
+
+        {% if pokemon1 and pokemon2 %}
+            <div class="compare-grid">
+
+                <div class="pokemon-card compare-card">
+                    <div class="compare-card-header">
+                        <h2>{{ pokemon1.name }}</h2>
+                        <p><strong>ID:</strong> {{ pokemon1.id }}</p>
+                    </div>
+
+                    <div class="type-badges">
+                        {% for type in pokemon1.types %}
+                            <span class="type-badge {{ type.lower() }}">{{ type }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="compare-card-body">
+                        {% if pokemon1.sprite %}
+                            <div class="compare-sprite-wrap">
+                                <img src="{{ pokemon1.sprite }}" alt="{{ pokemon1.name }}">
+                            </div>
+                        {% endif %}
+
+                        <div class="stats-block compare-stats">
+                            <h3>Stats</h3>
+                            <ul>
+                                {% for stat_name, stat_value in pokemon1.stats.items() %}
+                                    <li><strong>{{ stat_name }}:</strong> {{ stat_value }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vs-text">VS</div>
+
+                <div class="pokemon-card compare-card">
+                    <div class="compare-card-header">
+                        <h2>{{ pokemon2.name }}</h2>
+                        <p><strong>ID:</strong> {{ pokemon2.id }}</p>
+                    </div>
+
+                    <div class="type-badges">
+                        {% for type in pokemon2.types %}
+                            <span class="type-badge {{ type.lower() }}">{{ type }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="compare-card-body">
+                        {% if pokemon2.sprite %}
+                            <div class="compare-sprite-wrap">
+                                <img src="{{ pokemon2.sprite }}" alt="{{ pokemon2.name }}">
+                            </div>
+                        {% endif %}
+
+                        <div class="stats-block compare-stats">
+                            <h3>Stats</h3>
+                            <ul>
+                                {% for stat_name, stat_value in pokemon2.stats.items() %}
+                                    <li><strong>{{ stat_name }}:</strong> {{ stat_value }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

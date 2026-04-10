@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pokemon Team Builder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-page">
+
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="{{ url_for('static', filename='pokemon-room.mp4') }}" type="video/mp4">
+    </video>
+
+    <div class="container">
+
+        <div class="title-container">
+            <img src="{{ url_for('static', filename='pokeball.png') }}" alt="Pokeball" class="pokeball">
+            <h1>Pokémon Team Builder</h1>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/">
+            <label for="pokemon_name">Search Pokemon:</label>
+            <input type="text" id="pokemon_name" name="pokemon_name" required>
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="nav-links">
+            <a href="{{ url_for('view_team') }}">View Team</a>
+            <a href="{{ url_for('compare') }}">Compare Pokémon</a>
+        </div>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if pokemon %}
+            <div class="pokemon-card">
+                <h2>{{ pokemon.name }}</h2>
+                <p><strong>ID:</strong> {{ pokemon.id }}</p>
+
+                <p><strong>Types:</strong></p>
+                <div class="type-badges">
+                    {% for type in pokemon.types %}
+                        <span class="type-badge {{ type.lower() }}">{{ type }}</span>
+                    {% endfor %}
+                </div>
+
+                {% if pokemon.sprite %}
+                    <img src="{{ pokemon.sprite }}" alt="{{ pokemon.name }}">
+                {% endif %}
+
+                <h3>Stats</h3>
+                <ul>
+                    {% for stat_name, stat_value in pokemon.stats.items() %}
+                        <li><strong>{{ stat_name }}:</strong> {{ stat_value }}</li>
+                    {% endfor %}
+                </ul>
+
+                <form method="POST" action="{{ url_for('add_to_team') }}">
+                    <input type="hidden" name="pokemon_name" value="{{ pokemon.name }}">
+                    <button type="submit">Add to Team</button>
+                </form>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
